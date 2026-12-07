@@ -1,0 +1,57 @@
+# --- Secretos y variables de entorno ------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+infrastructure/traefik/letsencrypt/
+
+# --- Respaldos, volcados y datos ----------------------------------------------
+backups/
+respaldo/
+*.dump
+*.bak
+*.sql.gz
+*.backup
+
+# --- Logs ---------------------------------------------------------------------
+*.log
+logs/
+
+# --- Go -----------------------------------------------------------------------
+**/tmp/
+**/bin/
+*.exe
+*.test
+coverage.out
+*.coverprofile
+
+# --- Node / Next.js -----------------------------------------------------------
+node_modules/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+.npm/
+
+# --- Pruebas y reportes generados ---------------------------------------------
+test-results/
+playwright-report/
+blob-report/
+coverage/
+.scannerwork/
+capturas/
+
+# --- IDE / sistema operativo --------------------------------------------------
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# --- Archivos de trabajo local de asistentes ----------------------------------
+AGENTS.md
+CLAUDE.md
