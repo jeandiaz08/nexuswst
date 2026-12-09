@@ -149,8 +149,77 @@ Hay 2 pruebas E2E con fallas conocidas (`integraciones.spec:29` y `retiro.spec:1
 └── docker-compose*.yml Base, desarrollo, producción y Cloudflare
 ```
 
-## Capturas
+## Pantallas
 
-<!-- Agrega aquí las capturas, por ejemplo: ![Listado de órdenes](docs/capturas/ordenes.png) -->
+### Escritorio
 
-_Próximamente._
+**Inicio de sesión con el tema propio de NexusWST en Keycloak.**
+
+![Pantalla de inicio de sesión de NexusWST con correo, contraseña y la opción de continuar con Microsoft](docs/screenshots/desktop/01-login.png)
+
+**Validación del inicio de sesión cuando el correo o la contraseña no coinciden.**
+
+![Inicio de sesión con el mensaje de error «El correo, usuario o contraseña son incorrectos» y los campos marcados en rojo](docs/screenshots/desktop/02-login-error.png)
+
+**Cola de empaque: órdenes preparadas listas para tomar, con filtro por courier.**
+
+![Pantalla Empaque, pestaña Por empacar, con indicadores por estado y tarjetas de órdenes preparadas con su cliente y courier](docs/screenshots/desktop/03-empaque.png)
+
+**«Mi empaque»: las órdenes que tomó el usuario de empaque.**
+
+![Pestaña Mi empaque con las cinco órdenes en empaque del usuario, cada una con productos, unidades y bultos](docs/screenshots/desktop/04-mi-empaque.png)
+
+**Orden abierta en empaque: verificación de productos por SKU, bultos y acciones.**
+
+![Orden 48257769221 en empaque con el lector de SKU, el producto por verificar y el panel de envío y bultos](docs/screenshots/desktop/05-empaque-orden-abierta.png)
+
+**Listado de todas las órdenes con indicadores por estado.**
+
+![Listado de órdenes con indicadores de Pendiente, En preparación, En empaque, Lista para retiro e Incidencias, y la tabla de órdenes](docs/screenshots/desktop/06-ordenes.png)
+
+**Órdenes filtradas por el estado «En empaque» desde su indicador.**
+
+![Listado de órdenes con el indicador En empaque seleccionado y la tabla mostrando solo las cinco órdenes en empaque](docs/screenshots/desktop/07-ordenes-filtro-empaque.png)
+
+**Detalle de una orden seleccionada en el panel lateral.**
+
+![Listado de órdenes con la orden 20006 resaltada y su detalle a la derecha: estado, información adicional, último cambio de estado y líneas](docs/screenshots/desktop/08-orden-detalle.png)
+
+**Historial de estados de una orden, desde su creación.**
+
+![Ventana Historial de estados de la orden 30003 con la línea de tiempo Creada, En validación, Validada, Asignación a ola y En preparación](docs/screenshots/desktop/09-historial-estados.png)
+
+**Retiro y entrega con Blue Express seleccionado: lectura de etiquetas y conteo de bultos.**
+
+![Pantalla Retiro y entrega con el courier BlueExpress seleccionado, su lista de retiro y el conteo de bultos esperados y marcados](docs/screenshots/desktop/10-retiro-entrega-bluexpress.png)
+
+**Solicitudes de perfiles de clientes, con su estado.**
+
+![Administración de clientes, pestaña Solicitudes, con indicadores de pendientes, aprobadas y rechazadas y la tabla de solicitudes](docs/screenshots/desktop/11-solicitudes.png)
+
+### Responsive
+
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <strong>Inicio de sesión en el celular.</strong><br><br>
+      <img src="docs/screenshots/mobile/01-login.png" width="300" alt="Inicio de sesión de NexusWST en un celular">
+    </td>
+    <td align="center" valign="top">
+      <strong>Listado de órdenes en el celular.</strong><br><br>
+      <img src="docs/screenshots/mobile/02-ordenes.png" width="300" alt="Listado de órdenes en un celular, con indicadores desplazables, buscador, acciones y la tabla de órdenes">
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <strong>Empaque de una orden en la tablet.</strong><br><br>
+      <img src="docs/screenshots/tablet/01-empaque-orden-abierta.png" width="400" alt="Orden abierta en empaque en una tablet, con el lector de SKU, el producto por verificar y el panel de envío y bultos">
+    </td>
+    <td align="center" valign="top">
+      <strong>Historial de estados en la tablet.</strong><br><br>
+      <img src="docs/screenshots/tablet/02-historial-estados.png" width="400" alt="Historial de estados de la orden 30003 en una tablet, sobre el detalle de la orden">
+    </td>
+  </tr>
+</table>
+
+Las pantallas muestran solo los datos ficticios del seed de demostración. Se generan con [`scripts/screenshots/`](scripts/screenshots/).

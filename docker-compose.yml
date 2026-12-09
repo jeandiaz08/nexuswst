@@ -20,7 +20,7 @@
 #  y el navegador no pueden alcanzarlos.
 # =============================================================================
 
-name: nexuswst
+name: nexuswst-demo
 
 x-go-healthcheck: &go-healthcheck
   # El binario Go trae su propio chequeo (-healthcheck): funciona incluso en
@@ -73,7 +73,7 @@ services:
       - edge
     labels:
       - traefik.enable=true
-      - traefik.docker.network=nexuswst_edge
+      - traefik.docker.network=nexuswst-demo_edge
       - traefik.http.routers.frontend.rule=Host(`${APP_DOMAIN:-localhost}`)
       - traefik.http.routers.frontend.priority=1
       - traefik.http.services.frontend.loadbalancer.server.port=3000
@@ -116,7 +116,7 @@ services:
       - data
     labels:
       - traefik.enable=true
-      - traefik.docker.network=nexuswst_edge
+      - traefik.docker.network=nexuswst-demo_edge
       - traefik.http.routers.core.rule=Host(`${APP_DOMAIN:-localhost}`) && PathPrefix(`/api/core`)
       - traefik.http.routers.core.middlewares=core-strip,secure-headers@file
       - traefik.http.middlewares.core-strip.stripprefix.prefixes=/api/core
@@ -162,7 +162,7 @@ services:
       - data
     labels:
       - traefik.enable=true
-      - traefik.docker.network=nexuswst_edge
+      - traefik.docker.network=nexuswst-demo_edge
       # Incluye el WebSocket /api/orders/ws (Traefik hace el upgrade solo).
       - traefik.http.routers.orders.rule=Host(`${APP_DOMAIN:-localhost}`) && PathPrefix(`/api/orders`)
       - traefik.http.routers.orders.middlewares=orders-strip,secure-headers@file
@@ -256,7 +256,7 @@ services:
       - data
     labels:
       - traefik.enable=true
-      - traefik.docker.network=nexuswst_edge
+      - traefik.docker.network=nexuswst-demo_edge
       - traefik.http.routers.keycloak.rule=(Host(`${APP_DOMAIN:-localhost}`) || Host(`${AUTH_DOMAIN:-localhost}`)) && PathPrefix(`/auth`)
       - traefik.http.routers.keycloak.priority=100
       - traefik.http.routers.keycloak.middlewares=secure-headers@file
@@ -345,9 +345,9 @@ services:
 
 networks:
   edge:
-    name: nexuswst_edge
+    name: nexuswst-demo_edge
   data:
-    name: nexuswst_data
+    name: nexuswst-demo_data
 
 volumes:
   pgdata:
