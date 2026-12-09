@@ -67,7 +67,7 @@ providers:
   docker:
     endpoint: "unix:///var/run/docker.sock"
     exposedByDefault: false
-    network: nexuswst_edge
+    network: nexuswst-demo_edge
   file:
     directory: /etc/traefik/dynamic
     watch: true
