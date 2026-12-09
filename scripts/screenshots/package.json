@@ -1,0 +1,14 @@
+{
+  "name": "nexuswst-screenshots",
+  "private": true,
+  "type": "module",
+  "description": "Capturas del README contra el stack de desarrollo con el seed demo",
+  "scripts": {
+    "capture": "node capture.mjs",
+    "optimize": "node optimize.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1",
+    "sharp": "0.33.5"
+  }
+}
